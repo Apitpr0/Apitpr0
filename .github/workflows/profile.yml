@@ -1,0 +1,32 @@
+name: Update profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update README
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FEED_URL: ''
+        run: python3 .github/scripts/update.py
+      - name: Commit README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || { git commit -am "Update README"; git push; }
+      - name: Metrics
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Apitpr0
+          template: classic
+          base: header, activity, community, repositories, metadata
+          config_timezone: Asia/Kuala_Lumpur
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
