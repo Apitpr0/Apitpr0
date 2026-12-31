@@ -3,18 +3,12 @@
 </p>
 
 <p align="center">
-  Student · Network Forensics · Cryptography · Cyber Security
+  Student · Cyber Security
 </p>
 
 <p align="center">
   <a href="https://github.com/Apitpr0"><img src="https://img.shields.io/badge/GITHUB-Apitpr0-404040?style=for-the-badge&logo=github&logoColor=white&labelColor=1c1917" alt="GitHub" /></a>
 </p>
-
-## Latest Articles
-
-<!--BLOG:START-->
-_Belum ada artikel._
-<!--BLOG:END-->
 
 ## Open Source Activity
 
