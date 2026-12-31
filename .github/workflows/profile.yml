@@ -1,8 +1,14 @@
 name: Update profile
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths-ignore:
+      - 'github-metrics.svg'
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '0 0 */3 * *'
+concurrency:
+  group: profile-update
 permissions:
   contents: write
 jobs:
